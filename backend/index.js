@@ -10,7 +10,7 @@ const port = process.env.PORT || 3777;
 // Middleware
 app.use(
   cors({
-    origin: ["https://forum.selamkebu.com", "http://localhost:5173"],
+   origin: (process.env.CORS_ORIGINS || "https://forum.selamkebu.com,http://localhost:5173").split(","),
   }),
 );
 app.set("json spaces", 2);
