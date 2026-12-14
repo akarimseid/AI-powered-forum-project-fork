@@ -407,8 +407,9 @@ export const getSimilarQuestionsService = async ({
   threshold,
 }) => {
   const effectiveK = resolveK(k);
-  const effectiveThreshold = resolveThreshold(threshold);
-
+const effectiveThreshold = resolveThreshold(
+    threshold ?? process.env.RELATED_THRESHOLD,
+  );
   const sourceRows = await safeExecute(
     `SELECT q.question_id, qv.embedding
      FROM questions q
